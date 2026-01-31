@@ -75,7 +75,10 @@ Folie 19 - Quellen
 https://de.wikipedia.org/wiki/Hausdorff-Dimension
 https://de.wikipedia.org/wiki/Fraktal
 https://www.weltderphysik.de/thema/chaos-und-ordnung/fraktale/
-
+https://www.zazow.com/mandelbrot/create.php
+https://www.youtube.com/watch?v=gB9n2gHsHN4
+https://staff.fim.uni-passau.de/~zumbraegel/fractals/fracmand.html
+https://www.youtube.com/watch?v=I_rw-AJqpCM
 
 
 3 Blue 1 Brown
@@ -87,4 +90,13 @@ Mandelbrots: Fractals bases on the idea, that everything is rough when you zoom 
 -> Fractals dont have to be perfectly self-similar
 
 Bestimmung Hausdorff-Dimension bei nicht selbstähnlichen Körpern und selbstähnlichen Körpern
+
+
+
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBPldg_ZpMwLYAN0yQoNdUIN6rvy-hlNfgsg&s
+https://rspatial.org/raster/_images/frac1-1.png
+
+
+
+
 

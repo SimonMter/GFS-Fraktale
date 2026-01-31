@@ -1,4 +1,2 @@
 # This file is used internally by FFMPEG.
 file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/Fraktale/1584795214_898734779_223132457.mp4'
-file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/Fraktale/4072820271_1038707267_3427353424.mp4'
-file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/Fraktale/4072820271_2111649951_2375220172.mp4'

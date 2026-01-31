@@ -178,7 +178,6 @@ class KuestenQuiz(Scene):
 
         # Animation
         self.play(Write(mobjects))
-        self.wait(5)
 
 
 class KuestenQuizLoesung(Scene):
@@ -218,7 +217,6 @@ class KuestenQuizLoesung(Scene):
         # Erklärung schreiben
         erklaerung = Text("Aber Warum?", font_size=FONT_SIZE_SMALL, color=GREEN).next_to(rahmen, RIGHT)
         self.play(Write(erklaerung))
-        self.wait(3)
 
 class LoesungSlide(Scene):
     def construct(self):
@@ -241,7 +239,6 @@ class LoesungSlide(Scene):
         )
         foliage_mobjects = foliage_explainer.generate_mobjects().move_to(ORIGIN)
         self.play(Write(foliage_mobjects))
-        self.wait(5)
 
 
 class UnendlichesKuestenParadoxon(MovingCameraScene):
@@ -321,7 +318,6 @@ class UnendlichesKuestenParadoxon(MovingCameraScene):
             self.play(FadeOut(explanation))
             self.wait(4.5)
        
-        self.wait(3)
 
 
 
@@ -353,7 +349,6 @@ class Fraktale(Scene):
 
         # Animationen
         self.play(Write(mobjects))
-        self.wait(5)
 
 class Hausdorff_Dimension(Scene):
     def construct(self):
@@ -382,11 +377,6 @@ class Hausdorff_Dimension(Scene):
 
         # Animationen
         self.play(Write(mobjects))
-        self.wait(5)
-
-
-
-
 
 
 
@@ -461,7 +451,6 @@ class HausdorffDimensionIntro(ThreeDScene):
             cube_parts.add(c)
 
         self.play(*[GrowFromCenter(c) for c in cube_parts])
-        self.wait(1)
 
 
 
@@ -498,7 +487,6 @@ class HausdorffLine(ThreeDScene):
         # Mass scaling label
         self.play(Write(mass_label))
 
-        self.wait(3)
 
 
 class HausdorffSquare(ThreeDScene):
@@ -537,7 +525,6 @@ class HausdorffSquare(ThreeDScene):
         ).next_to(brace, DOWN*4, buff=0.3)
         self.play(Write(mass_label))
 
-        self.wait(3)
 
 
 class HausdorffCube(ThreeDScene):
@@ -588,7 +575,6 @@ class HausdorffCube(ThreeDScene):
         ).next_to(brace, DOWN*4, buff=0.3)
         self.play(Write(mass_label))
 
-        self.wait(3)
 
 
 
@@ -657,7 +643,6 @@ class HausdorffFractal(ThreeDScene):
         title_question.to_edge(LEFT, buff=0.5).to_edge(UP, buff=0.5)
 
         self.play(Write(title_question, run_time=3))
-        self.wait(1)
 
 
 class HausdorffFractal2(ThreeDScene):
@@ -777,7 +762,6 @@ class HausdorffFractal2(ThreeDScene):
             r"d \approx 1.585", font_size=FONT_SIZE_TEXT
         ).move_to(triangle_formula.get_center())
         self.play(Transform(triangle_formula, approx_formula))
-        self.wait(2)
 
 class HausdorffCountingSmall(ThreeDScene):
     def construct(self):
@@ -897,7 +881,7 @@ BUFF_MEDIUM = 0.5
 big_value = 375
 small_value = 145
 scale_factor = 2
-
+m = 2.58
 
 
 class HausdorffDimension(Scene):
@@ -910,7 +894,7 @@ class HausdorffDimension(Scene):
         foliage_explainer = ManimFoliage(
             heading="Berechnung der Hausdorff-Dimension",
             bullet_points=[
-                "Wir berechnen die Dimension eines nicht-selbstähnlichen Fraktals Schritt für Schritt"
+                "Schritt für Schritt Berechnung der Hausdorff-Dimension"
             ],
             heading_font_size=FONT_SIZE_HEADING,
             bullet_font_size=FONT_SIZE_TEXT,
@@ -922,14 +906,14 @@ class HausdorffDimension(Scene):
         )
         foliage_mobjects = foliage_explainer.generate_mobjects().move_to(UP*2)
         self.play(Write(foliage_mobjects))
-        self.wait(1)
+        self.wait(4)
 
         # -----------------------------
         # General formula D = log_s(m)
         # -----------------------------
         general_formula = MathTex(r"D = \log_s(m)").next_to(foliage_mobjects, DOWN, buff=1)
         self.play(Write(general_formula))
-        self.wait(1.5)
+        self.wait(3)
 
         # -----------------------------
         # Measured values list
@@ -938,14 +922,14 @@ class HausdorffDimension(Scene):
         small_value_text = Text(f"Kleinerer Wert: {small_value}", color=GREEN, font_size=FONT_SIZE_TEXT).next_to(big_value_text, DOWN, buff=0.3)
         scale_factor_text = Text(f"Scale Factor: {scale_factor}", color=BLUE, font_size=FONT_SIZE_TEXT).next_to(small_value_text, DOWN, buff=0.3)
         self.play(FadeIn(big_value_text), FadeIn(small_value_text), FadeIn(scale_factor_text))
-        self.wait(1)
+        self.wait(0.3)
 
         # Rectangles around values
         big_rect = SurroundingRectangle(big_value_text, color=YELLOW, buff=0.1)
         small_rect = SurroundingRectangle(small_value_text, color=GREEN, buff=0.1)
         scale_rect = SurroundingRectangle(scale_factor_text, color=BLUE, buff=0.1)
         self.play(Create(big_rect), Create(small_rect), Create(scale_rect))
-        self.wait(1)
+        self.wait(5)
 
         # Scrollable group
         all_content = VGroup(
@@ -958,54 +942,567 @@ class HausdorffDimension(Scene):
         # Step 1: Calculate mass m
         # -----------------------------
         # Make formula with empty placeholders first
+
+        self.play(all_content.animate.shift(UP*1.5))
         mass_formula = MathTex(
-            r"m = \frac{ }{ } =  ? / ? = ?"
+            r"m = \frac{\text{Wert 1}}{\text{Wert 2}} = \frac{375}{145} = 2,58"
         ).next_to(scale_rect, DOWN, buff=0.7)
         self.play(Write(mass_formula))
-        self.wait(1)
+        self.wait(4)
 
-        # Animate values flying into the formula
-        # Copy the Text objects to fly
-        big_value_fly = big_value_text.copy()
-        small_value_fly = small_value_text.copy()
-
-        # Animate the copies moving into the formula placeholders
-        self.play(
-            big_value_fly.animate.move_to(mass_formula[0][0].get_center()),  # numerator
-            small_value_fly.animate.move_to(mass_formula[0][2].get_center())  # denominator
-        )
-        self.wait(0.5)
-
-        # Update formula with actual numbers
-        m = big_value / small_value
-        mass_formula_new = MathTex(
-            rf"m = \frac{{{big_value}}}{{{small_value}}} = {big_value} / {small_value} = {m:.2f}"
-        ).move_to(mass_formula.get_center())
-        self.play(ReplacementTransform(mass_formula, mass_formula_new), FadeOut(big_value_fly), FadeOut(small_value_fly))
-        self.wait(1)
-
+        
         # Scroll everything so formula is visible
-        self.play(all_content.animate.shift(UP*1.5), mass_formula_new.animate.shift(UP*1.5))
+        self.play(all_content.animate.shift(UP*1.5), mass_formula.animate.shift(UP*1.5))
         self.wait(0.5)
 
         # -----------------------------
         # Step 2: Calculate Hausdorff Dimension D
         # -----------------------------
         D = np.log(m)/np.log(scale_factor)
-        dimension_formula = MathTex(r"D = \log_{" + f"{scale_factor}" + r"}(" + f"{m:.2f}" + r") = " + f"{D:.2f}").next_to(mass_formula_new, DOWN, buff=0.7)
+        dimension_formula = MathTex(r"D = \log_{" + f"{scale_factor}" + r"}(" + f"{m:.2f}" + r") = " + f"{D:.2f}").next_to(mass_formula, DOWN, buff=0.7)
         self.play(Write(dimension_formula))
         self.wait(1.5)
 
         # Scroll up slightly for interpretation
-        self.play(all_content.animate.shift(UP*0.7), mass_formula_new.animate.shift(UP*0.7), dimension_formula.animate.shift(UP*0.7))
+        self.play(all_content.animate.shift(UP*0.7), mass_formula.animate.shift(UP*0.7), dimension_formula.animate.shift(UP*0.7))
         self.wait(0.5)
 
         # -----------------------------
         # Step 3: Interpretation
         # -----------------------------
         interpretation = Text(
-            "Interpretation: Die Dimension zeigt, wie komplex das Fraktal ist",
+            "Fazit: Die Küste Großbritaniens ist 1,37 dimensional",
             font_size=FONT_SIZE_TEXT
         ).next_to(dimension_formula, DOWN, buff=0.7)
         self.play(FadeIn(interpretation))
+
+
+class WoFraktale(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Bullet points für die Folie
+        bullet_points = [
+            "Natur",
+            "Mathematik",
+            "Architektur"
+        ]
+
+        # Erstelle die Folie mit ManimFoliage
+        foliage = ManimFoliage(
+            heading="Wo gibt es Fraktale?",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+
+        # Animationen
+        self.play(Write(mobjects))
+
+class NaturFraktale(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        bullet_points = [
+            "Pflanzen (Brokkoli, Wurzelsysteme von Bäumen)",
+            "Landschaften (Küstenlinien, Wolken, Flussnetze)",
+            "Biologie (Nervensysteme, Blutgefäße, Proteine)"
+        ]
+
+        foliage = ManimFoliage(
+            heading="Fraktale in der Natur",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+        self.play(Write(mobjects))
+
+        # --- Add images ---
+        image_files = ["broccoli.png"]
+        images = Group()
+        for i, img_file in enumerate(image_files):
+            img = ImageMobject(img_file).scale(0.5)  # adjust size
+            # position each image next to corresponding bullet point
+            if len(mobjects) > i+1:
+                img.next_to(mobjects[i+1], RIGHT, buff=0.5)  # +1 because heading is first
+            images.add(img)
+        self.play(FadeIn(images))
         self.wait(2)
+
+
+class MathematischeFraktale(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        bullet_points = [
+            "Mandelbrot-Menge",
+            "Julia-Menge",
+            "Koch-Kurve"
+        ]
+
+        foliage = ManimFoliage(
+            heading="Fraktale in der Mathematik",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+        self.play(Write(mobjects))
+
+        # --- Add images ---
+        image_files = ["mandelbrot.png"]
+        images = Group()
+        for i, img_file in enumerate(image_files):
+            img = ImageMobject(img_file).scale(1.8)
+            img.shift(RIGHT*3).shift(DOWN)
+            images.add(img)
+        self.play(FadeIn(images))
+        self.wait(2)
+
+
+class ArchitekturFraktale(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        bullet_points = [
+            "Straßennetze",
+            "Kathedralen"
+        ]
+
+        foliage = ManimFoliage(
+            heading="Fraktale in der Architektur",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+        self.play(Write(mobjects))
+
+        # --- Add images ---
+        image_files = ["cathedral.png"]
+        images = Group()
+        for i, img_file in enumerate(image_files):
+            img = ImageMobject(img_file).scale(1.5)
+            img.shift(DOWN*1.2).shift(RIGHT*3) 
+            images.add(img)
+        self.play(FadeIn(images))
+        self.wait(2)
+
+
+class ImaginaryNumbersFractal(Scene):
+    def construct(self):
+
+        
+        heading_foliage = ManimFoliage(
+            heading="Warum brauchen Fraktale imaginäre Zahlen?",
+            bullet_points=[],          # no bullets
+            use_bullets=False,          # important
+            heading_font_size=(FONT_SIZE_HEADING - 1),
+            heading_color=HEADING_COLOR,
+        )
+
+        heading_mobject = heading_foliage.generate_mobjects()
+        self.play(Write(heading_mobject))
+        self.wait(4)
+        self.play(Unwrite(heading_mobject))
+
+        # Step 1 + 2: Complex plane (real + imaginary axis)
+        axes = Axes(
+            x_range=[-5, 5, 1],
+            y_range=[-2, 3.5, 1],
+            x_length=8,
+            y_length=6,
+            axis_config={
+                "include_numbers": True,
+                "font_size": 24,
+            },
+        )
+
+        axes.shift(UP)
+
+        axis_labels = axes.get_axis_labels(
+            MathTex("\\text{Re}"),
+            MathTex("\\text{Im}")
+        )
+
+        self.play(Create(axes), Write(axis_labels))
+        self.wait(1)
+
+        # Step 3: Show a point in the complex plane (z = 2 + 3i)
+        z = 2 + 3j
+        point = Dot(axes.coords_to_point(z.real, z.imag), color=YELLOW)
+        coords = MathTex("z = 2 + 3i").next_to(point, DOWN)
+
+        # Projection lines to axes
+        x_line = axes.get_vertical_line(
+            axes.coords_to_point(z.real, z.imag),
+            color=YELLOW
+        )
+        y_line = axes.get_horizontal_line(
+            axes.coords_to_point(z.real, z.imag),
+            color=YELLOW
+        )
+
+        self.play(FadeIn(point), Write(coords))
+        self.play(Create(x_line), Create(y_line))
+        self.wait(2)
+
+        # Step 4: Explanation text
+        explanation = Tex(
+            "Fraktale benötigen imaginäre Zahlen, \\\\"
+            "um Werte im zweidimensionalen Raum \\\\"
+            "darstellen zu können."
+        ).scale(0.7).to_edge(DOWN)
+
+        self.play(Write(explanation))
+        self.wait(3)
+
+
+class BMandelbrot(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Bullet points für die Folie
+        bullet_points = [
+            "Mathematiker",
+            "Untersuchte selbstähnliche Strukturen",
+            "Gilt als Vater der fraktalen Geometrie",
+            "Beschrieb Mandelbrot-Menge",
+            "Zeigte: einfache Formeln können Komplexe Muster erzeugen",
+        ]
+
+        # Erstelle die Folie mit ManimFoliage
+        foliage = ManimFoliage(
+            heading="Benoît Mandelbrot",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+
+        # Animationen
+        self.play(Write(mobjects))
+
+
+class MandelbrotMenge(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Bullet points für die Folie
+        bullet_points = [
+            "Mathematisches Fraktal",
+            "Benannt nach Benoît Mandelbrot",
+            "Entsteht durch Iteration",
+            "Unendliche Detailtiefe und Selbstähnlichkeit",
+        ]
+
+        # Erstelle die Folie mit ManimFoliage
+        foliage = ManimFoliage(
+            heading="Mandelbrot-Menge",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        text_group = foliage.generate_mobjects()
+        text_group.to_edge(LEFT, buff=BUFF_LARGE)
+
+        # Mandelbrot-Bild
+        mandelbrot_image = ImageMobject("mandelbrot.jpg")
+        mandelbrot_image.scale(1.2)
+        mandelbrot_image.to_edge(RIGHT, buff=BUFF_LARGE)
+        
+        # Optional: leichter Rahmen fürs Bild (sieht sehr clean aus)
+        image_frame = SurroundingRectangle(
+            mandelbrot_image,
+            color=PRIMARY_COLOR,
+            buff=0.1,
+            stroke_width=2
+        )
+        formula = MathTex(
+            r"z_{n+1} = z_n^2 + c,\quad z_0 = 0",
+            font_size=FONT_SIZE_SUBHEADING,
+            color=TEXT_COLOR
+        )
+
+        formula.next_to(mandelbrot_image, DOWN, buff=BUFF_MEDIUM)
+        # Animationen
+        self.play(
+            FadeIn(text_group, shift=RIGHT),
+            FadeIn(mandelbrot_image, shift=LEFT),
+            Create(image_frame),
+            run_time=1.5
+        )
+        self.play(Write(formula))
+        self.wait(4)
+
+
+class EscapeKriteriumErklaerung(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Title
+        title = Text(
+            "Escape-Kriterium der Mandelbrot-Menge",
+            font_size=FONT_SIZE_HEADING,
+            color=HEADING_COLOR
+        ).to_edge(UP)
+
+        self.play(Write(title))
+        self.wait(1)
+
+        # Formula
+        formula = MathTex(
+            r"z_{n+1} = z_n^2 + c",
+            r"\quad z_0 = 0",
+            font_size=FONT_SIZE_SUBHEADING,
+            color=PRIMARY_COLOR
+        ).next_to(title, DOWN, buff=BUFF_MEDIUM)
+
+        self.play(Write(formula))
+        self.wait(1)
+
+        # Explanation of variables
+        expl_z = Tex(
+            r"$z_n$ : aktueller Wert der Iteration",
+            font_size=FONT_SIZE_TEXT,
+            color=TEXT_COLOR
+        )
+
+        expl_c = Tex(
+            r"$c$ : fester Punkt im komplexen Raum",
+            font_size=FONT_SIZE_TEXT,
+            color=TEXT_COLOR
+        )
+
+        expl_group = VGroup(expl_z, expl_c).arrange(DOWN, aligned_edge=LEFT)
+        expl_group.next_to(formula, DOWN, buff=BUFF_MEDIUM)
+
+        self.play(FadeIn(expl_group, shift=UP))
+        self.wait(2)
+
+        # Escape criterion explanation
+        criterion = MathTex(
+            r"\text{Falls } |z_n| > 2 \Rightarrow \text{Folge entkommt}",
+            font_size=FONT_SIZE_TEXT,
+            color=PRIMARY_COLOR
+        ).next_to(expl_group, DOWN, buff=BUFF_MEDIUM)
+
+        self.play(Write(criterion))
+        self.wait(1.5)
+
+        # Why radius 2
+        why_text = Tex(
+            "Warum 2?\n"
+            "Ab diesem Radius wächst $z_n^2$ schneller\n"
+            "als $c$ es ausgleichen kann.",
+            font_size=FONT_SIZE_TEXT,
+            color=TEXT_COLOR
+        ).next_to(criterion, DOWN, buff=BUFF_MEDIUM)
+
+        self.play(FadeIn(why_text))
+        self.wait(3)
+
+        # Final summary
+        summary = Tex(
+            "Punkte die nicht ausbrechen sind Teil der Mandelbrot-Menge",
+            font_size=FONT_SIZE_TEXT,
+            color=PRIMARY_COLOR
+        ).to_edge(DOWN)
+
+        self.play(Write(summary))
+        self.wait(3)
+
+
+class EscapeKriterium(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Complex plane
+        axes = Axes(
+            x_range=[-3, 3, 1],
+            y_range=[-3, 3, 1],
+            x_length=7,
+            y_length=7,
+            axis_config={
+                "include_numbers": True,
+                "font_size": 24,
+            },
+        ).shift(UP * 1)
+
+        labels = axes.get_axis_labels(
+            MathTex("\\text{Re}"),
+            MathTex("\\text{Im}")
+        )
+
+        self.play(Create(axes), Write(labels))
+
+        # Escape circle |z| = 2
+        escape_circle = Circle(
+            radius=axes.x_axis.unit_size * 2,
+            color=PRIMARY_COLOR
+        ).move_to(axes.coords_to_point(0, 0))
+
+        self.play(Create(escape_circle))
+        self.wait(1)
+
+        # Different c values
+        c_values = [
+            complex(0.3, 0.2),   # stays bounded
+            complex(0.5, 0.6),   # escapes
+            complex(-0.8, 0.9),  # borderline-ish
+        ]
+
+        colors = [BLUE, RED, GREEN]
+        labels_text = ["bleibt", "entkommt", "entkommt"]
+
+        legend_items = VGroup()
+        for color, text, c in zip(colors, labels_text, c_values):
+            dot = Dot(color=color)
+            label = Tex(f"{text}: {c.real:.2f}+{c.imag:.2f}i", font_size=FONT_SIZE_SMALL).next_to(dot, RIGHT, buff=0.2)
+            legend_items.add(VGroup(dot, label).arrange(RIGHT, buff=0.1))
+        legend = legend_items.arrange(DOWN, aligned_edge=LEFT).to_corner(UR, buff=0.5)
+
+        self.play(FadeIn(legend))
+        self.wait(0.5)
+
+        for c, color in zip(c_values, colors):
+            z = 0j
+            prev_point = axes.coords_to_point(0, 0)
+            z_dot = Dot(prev_point, color=color)
+            self.add(z_dot)
+
+            for _ in range(6):
+                z = z*z + c
+                new_point = axes.coords_to_point(z.real, z.imag)
+
+                line = Line(prev_point, new_point, color=color, stroke_width=2)
+
+                self.play(
+                    Create(line),
+                    z_dot.animate.move_to(new_point),
+                    run_time=0.5
+                )
+
+                prev_point = new_point
+
+                # Stop drawing once it escapes
+                if abs(z) > 2:
+                    self.play(Indicate(escape_circle, color=color))
+                    break
+
+            self.wait(0.5)
+
+        explanation = Tex(
+            "Punkte die den Kreisverlassen sind entkommen und damit nicht Teil der Mandelbrot-Menge",
+            font_size=FONT_SIZE_TEXT,
+            color=TEXT_COLOR
+        ).to_edge(DOWN)
+
+        self.play(Write(explanation))
+        self.wait(3)
+
+class MandelbrotErklarung(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Titel
+        title = Text(
+            "Die Mandelbrot-Menge",
+            font_size=FONT_SIZE_HEADING,
+            color=HEADING_COLOR
+        ).to_edge(UP)
+        self.play(Write(title))
+
+        # Erklärungstext
+        explanation = Tex(
+            "Jeder Punkt $c$ im komplexen Raum wird getestet:\n"
+            "Wenn die Folge $z_{n+1} = z_n^2 + c$ nicht entkommt,\n"
+            "gehört $c$ zur Mandelbrot-Menge (schwarz).",
+            font_size=FONT_SIZE_TEXT,
+            color=TEXT_COLOR
+        ).next_to(title, DOWN, buff=BUFF_MEDIUM)
+
+        self.play(Write(explanation))
+        self.wait(2)
+
+        # Escape-time Erklärung
+        escape_text = Tex(
+            "Punkte, die entkommen, werden nach Iterationsanzahl eingefärbt:\n"
+            "Schnelles Entkommen → helle Farbe, langsames Entkommen → dunkler",
+            font_size=FONT_SIZE_TEXT,
+            color=SECONDARY_COLOR
+        ).next_to(explanation, DOWN, buff=BUFF_MEDIUM)
+
+        self.play(Write(escape_text))
+        self.wait(2)
+
+        # Mandelbrot-Bild
+        mandelbrot_image = ImageMobject("mandelbrot.jpg")
+        mandelbrot_image.scale(1.5)
+        mandelbrot_image.next_to(escape_text, DOWN, buff=BUFF_LARGE)
+
+        self.play(FadeIn(mandelbrot_image, shift=UP))
+
+
+
+class FraktalAnwendungen(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Bullet points mit den wichtigsten Anwendungen
+        
+        bullet_points = [
+            r"Natur \& Wissenschaft: B\"aume, K\"usten, Fl\"usse",
+            r"Computergrafik: Landschaften, Wolken, Spezialeffekte",
+            r"Technik: Antennendesign, Bildkompression",
+            r"Mathematik \& Forschung: Chaos, Iteration, Dynamische Systeme",
+        ]
+
+
+        # Erstelle die Folie mit ManimFoliage
+        foliage = ManimFoliage(
+            heading="Anwendungen von Fraktalen",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+        self.play(Write(mobjects))
+

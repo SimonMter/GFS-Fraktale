@@ -1,0 +1,4 @@
+# This file is used internally by FFMPEG.
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/MandelbrotMenge/1584795214_2701301400_223132457.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/MandelbrotMenge/4072820271_3353028585_2671622803.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/MandelbrotMenge/4072820271_206138768_665678292.mp4'
