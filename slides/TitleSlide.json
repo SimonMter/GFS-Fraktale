@@ -1,0 +1,21 @@
+{
+  "slides": [
+    {
+      "loop": false,
+      "auto_next": false,
+      "playback_rate": 1.0,
+      "reversed_playback_rate": 1.0,
+      "notes": "",
+      "dedent_notes": true,
+      "skip_animations": false,
+      "src": null,
+      "file": "slides/files/TitleSlide/333ce3ecf7b3457082f3debd74b8e67440b38a60301c6cd8147dbdfefc00bf53.mp4",
+      "rev_file": "slides/files/TitleSlide/333ce3ecf7b3457082f3debd74b8e67440b38a60301c6cd8147dbdfefc00bf53_reversed.mp4"
+    }
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "background_color": "black"
+}

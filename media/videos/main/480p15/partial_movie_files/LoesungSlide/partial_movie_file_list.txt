@@ -1,0 +1,4 @@
+# This file is used internally by FFMPEG.
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/LoesungSlide/1584795214_1676953497_223132457.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/LoesungSlide/4072820271_1038707267_397499652.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/LoesungSlide/4072820271_2675417451_2375220172.mp4'

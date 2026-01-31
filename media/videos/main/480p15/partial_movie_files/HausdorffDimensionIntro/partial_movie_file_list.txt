@@ -1,0 +1,8 @@
+# This file is used internally by FFMPEG.
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4102802897_548731573_1479463178.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4160646025_4156477617_3769898407.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4160646025_2631580503_103004122.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4160646025_744305514_2323751252.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4160646025_2631580503_1511471272.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4160646025_1300721825_2516666593.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/480p15/partial_movie_files/HausdorffDimensionIntro/4160646025_2631580503_4235554083.mp4'

@@ -1,0 +1,90 @@
+Folie 1:
+Name, Fach, Datum
+
+Folie 2 - Wie lange ist die Küste von Großbritanien?
+
+- 18.000 km
+- 47.000 km
+- 101.000 km
+- unendlich lang
+
+Folie 3 - Warum alle Antworten richtig sind
+
+Sogennantes Küstenlinien Paradoxon
+
+Erklärung anhand einer Manim animation, in der ein immer genauerer Maßstab angewandt wird
+
+Je genauer man schaut, desto länger wird die Küste
+    -> Küstenlinien sind Fraktale
+
+Folie 4 - Was ist ein Fraktal
+
+(lateinisch von fractus "gebrochen", frangere (in Stücke zer-)"brechen")
+
+Fraktale besitzten keine ganzzahlige Hausdorff-Dimension (Hausdorff-Dimension, bietet die Möglichkeit, Räumen eine Dimension zuzordnen (zum Beispiel ist 2D, ein Würfel 3D...). Der zahlen wert muss jedoch nicht eine natürliche Zahl sein, sondern kann auch eine rationale/irrationale zahl sein). Ein fraktal liegt hier
+
+Folie 4.1 Hausdorff-Dimension
+
+Folie 5 - Wo gibt es Fraktale?
+
+Naturfraktale (Küsten, Pflanzen, Wolken)
+
+Manim animation: Zoom in ein Farnblatt -> zeigt Selbstähnlichkeit
+
+Folie 6 - Wie Fraktale aus Mathematik entstehen
+
+- zeigen wie entweder ein Punkt explodiert oder stabil bleibt
+
+Folie 7 - Komplexe Zahlen und Fraktale
+
+- veranschaulichung von komplexen zahlan in der Gaußschen ebene. a + bi a verschiebt horizontal, b vertikal
+
+Folie 8 - Mandelbrot-Formel
+
+Folie 9 - Was ist die Mandelbrot-Menge
+
+Folie 10 - Escape Kriterium
+
+manim erklärung wie etwas explodiert
+
+Folie 11 - Beispiel (in manim)
+manim animation wie eins explodiert und eins stabil bleibt
+
+Folie 12 - Wie entsteht das Bild?
+
+
+Folie 13 - Wie sieht die Mandelbrot-Menge aus?
+Animation: erstellt Mandelbrot-Menge Pixel für Pixel
+
+Folie 14 - Selbstähnlichkeit
+Zoom-in effekt in die Mandelbrot-Menge: also so dass man halt zum bsp die Baby mandelbrote sieht und dass man halt sieht dass sich alles ähnlich aus sieht
+
+
+Folie 15 - Warum das ein Fraktal ist
+Animation: Küste und Mandelbrot-Menge nebeneinander und dann zoomt man bei beiden rein und sieht halt diese komplexität
+
+
+Folie 16 - Benoit Mandelbrot
+
+Folie 17 - Anwendung
+
+
+Folie 18 - Fazit
+
+Folie 19 - Quellen
+https://de.wikipedia.org/wiki/Hausdorff-Dimension
+https://de.wikipedia.org/wiki/Fraktal
+https://www.weltderphysik.de/thema/chaos-und-ordnung/fraktale/
+
+
+
+3 Blue 1 Brown
+
+Von Koch Snowflake or Sierpinski triangle consist of identical copies of themselves, but not all Fractals have to be self-similar (there is a sub group of only self-similar fractals)
+
+Mandelbrots: Fractals bases on the idea, that everything is rough when you zoom in (different to Caculus, which says that if you zoom in everything gets perfectly smooth)  
+
+-> Fractals dont have to be perfectly self-similar
+
+Bestimmung Hausdorff-Dimension bei nicht selbstähnlichen Körpern und selbstähnlichen Körpern
+
