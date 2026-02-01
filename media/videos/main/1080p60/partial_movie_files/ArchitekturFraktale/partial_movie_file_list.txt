@@ -1,0 +1,4 @@
+# This file is used internally by FFMPEG.
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/ArchitekturFraktale/2257293077_4216790668_223132457.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/ArchitekturFraktale/2135761390_4141060085_2364501854.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/ArchitekturFraktale/2135761390_2844360058_250664418.mp4'

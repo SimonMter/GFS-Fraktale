@@ -5,9 +5,11 @@ import numpy as np
 # --- GENERAL STYLE VARIABLES ---
 # =============================================================================
 FONT_SIZE_TITLE = 72
-FONT_SIZE_HEADING = 48
-FONT_SIZE_SUBHEADING = 36
-FONT_SIZE_TEXT = 26
+FONT_SIZE_HEADING = 56
+FONT_SIZE_SUBHEADING = 46
+FONT_SIZE_SUBHEADING_REDUCED = 42
+FONT_SIZE_TEXT = 34
+FONT_SIZE_TEXT_S = 28
 FONT_SIZE_SMALL = 20
 PRIMARY_COLOR = YELLOW
 HEADING_COLOR = WHITE 
@@ -107,8 +109,8 @@ class TitleSlide(Scene):
     def construct(self):
         title = Text("FRAKTALE", font_size=FONT_SIZE_TITLE, color=TEXT_COLOR).move_to(UP*2)
         subtitle = Text(
-            "Selbstähnlichkeit & Unendliche Komplexität",
-            font_size=FONT_SIZE_SUBHEADING,
+            "Wie kann ein Fraktal zwischen Linie und Fläche liegen?",
+            font_size=FONT_SIZE_TEXT,
             color=TEXT_COLOR
         ).next_to(title, DOWN, buff=BUFF_MEDIUM)
 
@@ -210,10 +212,10 @@ class KuestenQuizLoesung(Scene):
         self.add(mobjects)
 
         # Rahmen um die richtige Antwort
-        rahmen = SurroundingRectangle(mobjects[1][-1], color=GREEN, buff=BUFF_SMALL)
+        rahmen = SurroundingRectangle(mobjects[1], color=GREEN, buff=BUFF_SMALL)
         self.play(Create(rahmen))
         # Farbe der Antwort ändern
-        self.play(mobjects[1][-1].animate.set_color(GREEN))
+        self.play(mobjects[1].animate.set_color(GREEN))
         # Erklärung schreiben
         erklaerung = Text("Aber Warum?", font_size=FONT_SIZE_SMALL, color=GREEN).next_to(rahmen, RIGHT)
         self.play(Write(erklaerung))
@@ -224,7 +226,7 @@ class LoesungSlide(Scene):
         foliage_explainer = ManimFoliage(
             heading="Lösung",
             bullet_points=[
-                "Sogenanntes Küstenlinien Paradoxon",
+                "Sogenanntes Küstenlinien-Paradoxon",
                 "Je genauer man schaut, desto länger wird die Küstenlinie",
                 "Es kommt also auf die Größe des Messstabs an",
                 "Küstenlinien sind sogenannte Fraktale"
@@ -243,7 +245,7 @@ class LoesungSlide(Scene):
 
 class UnendlichesKuestenParadoxon(MovingCameraScene):
     def construct(self):
-        title = Text("Das Küstenlinienparadoxon", font_size=FONT_SIZE_HEADING).to_edge(UP)
+        title = Text("Das Küstenlinien-Paradoxon", font_size=FONT_SIZE_HEADING).to_edge(UP)
         self.add(title)
 
         # Adjusted fractal parameters
@@ -260,8 +262,8 @@ class UnendlichesKuestenParadoxon(MovingCameraScene):
             .set_stroke(width=0.5)
         self.add(coastline)
         
-        lineal_number = Integer(0, color=PRIMARY_COLOR, font_size=FONT_SIZE_SMALL)
-        laenge_number = DecimalNumber(0, num_decimal_places=2, color=GREEN, font_size=FONT_SIZE_SMALL)
+        lineal_number = Integer(0, color=PRIMARY_COLOR, font_size=FONT_SIZE_SMALL*1.67)
+        laenge_number = DecimalNumber(0, num_decimal_places=2, color=GREEN, font_size=FONT_SIZE_SMALL*1.67)
 
         stats = VGroup(
             Text("Lineal-Segmente:", font_size=FONT_SIZE_SMALL),
@@ -500,7 +502,7 @@ class HausdorffSquare(ThreeDScene):
         mass_scaling = r**D
 
         # Original square
-        square_orig = Square(side_length=2, color=YELLOW).scale(scale_factor).move_to(ORIGIN + UP*2*scale_factor)
+        square_orig = Square(side_length=2, color=YELLOW).scale(scale_factor).move_to(ORIGIN + UP*2*scale_factor+LEFT*3*scale_factor)
         self.add(square_orig)
 
         # Split squares (4 small squares)
@@ -510,7 +512,7 @@ class HausdorffSquare(ThreeDScene):
             Square(side_length=1*scale_factor),
             Square(side_length=1*scale_factor)
         )
-        square_split.arrange_in_grid(rows=2, cols=2, buff=0.3*scale_factor).move_to(square_orig.get_center() + DOWN*3*scale_factor)
+        square_split.arrange_in_grid(rows=2, cols=2, buff=0.3*scale_factor).move_to(square_orig.get_center() + RIGHT*3*scale_factor)
         self.play(*[GrowFromCenter(sq) for sq in square_split])
 
         # Brace for r around **first square**
@@ -583,8 +585,9 @@ class HausdorffFractal(ThreeDScene):
         self.camera.background_color = BLACK
         def sierpinski(order, p1, p2, p3):
             group = VGroup()
+            stroke = max(0.5, 2 / (order + 1))
             if order == 0:
-                triangle = Polygon(p1, p2, p3, color=BLUE, fill_opacity=0.5)
+                triangle = Polygon(p1, p2, p3, color=BLUE, fill_opacity=0.5, stroke_width=stroke)
                 group.add(triangle)
                 return group
             # Mittelpunkte
@@ -612,7 +615,7 @@ class HausdorffFractal(ThreeDScene):
             N = 3**order
             r = 0.5**order
             dim_value = np.log(N)/np.log(1/r)
-            dim_tex = MathTex(f"D = \\frac{{\\log({N})}}{{\\log(1/{r:.2f})}} = {dim_value:.3f}", font_size=32)
+            dim_tex = MathTex(f"D = \\frac{{\\log({N})}}{{\\log(1/{r:.2f})}} = {dim_value:.3f}", font_size=FONT_SIZE_TEXT)
 
             self.play(Transform(triangle_group, new_group),
                       run_time=1.5)
@@ -628,13 +631,13 @@ class HausdorffFractal(ThreeDScene):
         self.play(Write(summary_text))
         self.wait(3)
         self.play(
-            summary_text.animate.scale(0.567).next_to(triangle_group, DOWN, buff=0.3),
+            summary_text.animate.scale(0.4567).next_to(triangle_group, DOWN, buff=0.3),
             run_time=2
         )
 
         title_question = Paragraph(
             "Wie würden wir hier die \n Hausdorff-Dimension bestimmen?", 
-            font_size=FONT_SIZE_SUBHEADING,
+            font_size=FONT_SIZE_SUBHEADING_REDUCED,
             alignment="left",
             color=HEADING_COLOR,
             line_spacing=1.2,
@@ -651,8 +654,10 @@ class HausdorffFractal2(ThreeDScene):
 
         def sierpinski(order, p1, p2, p3):
             group = VGroup()
+
+            stroke = max(0.5, 2 / (order + 1))
             if order == 0:
-                triangle = Polygon(p1, p2, p3, color=BLUE, fill_opacity=0.5)
+                triangle = Polygon(p1, p2, p3, color=BLUE, fill_opacity=0.5, stroke_width=stroke)
                 group.add(triangle)
                 return group
 
@@ -682,7 +687,7 @@ class HausdorffFractal2(ThreeDScene):
             "Das Sierpinski-Dreieck ist ein selbstähnliches Dreieck,\n"
             "das aus drei identischen Kopien seiner selbst aufgebaut ist.",
             font_size=FONT_SIZE_TEXT,
-        ).scale(0.567)
+        ).scale(0.4567)
 
         summary_text.next_to(triangle_group, DOWN, buff=0.3)
         self.add(summary_text)
@@ -690,7 +695,7 @@ class HausdorffFractal2(ThreeDScene):
         # Title question (fixed spacing + alignment)
         title_question = Paragraph(
             "Wie würden wir hier die\nHausdorff-Dimension bestimmen?",
-            font_size=FONT_SIZE_SUBHEADING,
+            font_size=FONT_SIZE_SUBHEADING_REDUCED,
             alignment="left",
             color=HEADING_COLOR,
             line_spacing=1.25,
@@ -706,6 +711,7 @@ class HausdorffFractal2(ThreeDScene):
         # --- Shape labels ---
         line_text = Text("Linie:", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
         square_text = Text("Quadrat:", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
+
         cube_text = Text("Würfel:", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
 
         
@@ -714,9 +720,9 @@ class HausdorffFractal2(ThreeDScene):
         
 
 
-        line_formula = MathTex(r"\frac{1}{2} = (\frac{1}{2})^1", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
-        square_formula = MathTex(r"\frac{1}{4} = (\frac{1}{2})^2", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
-        cube_formula = MathTex(r"\frac{1}{8} = (\frac{1}{2})^3", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
+        line_formula = MathTex(r"\frac{1}{2} = \left(\frac{1}{2}\right)^1", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
+        square_formula = MathTex(r"\frac{1}{4} = \left(\frac{1}{2}\right)^2", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
+        cube_formula = MathTex(r"\frac{1}{8} = \left(\frac{1}{2}\right)^3", font_size=FONT_SIZE_TEXT, color=TEXT_COLOR)
 
         formulas_group = VGroup(line_formula, square_formula, cube_formula).arrange(DOWN, aligned_edge=LEFT, buff=0.8)
         formulas_group.next_to(shapes_group, RIGHT, buff=0.5)
@@ -738,7 +744,7 @@ class HausdorffFractal2(ThreeDScene):
 
         compact_formula = MathTex(r"m = s^d", font_size=FONT_SIZE_TEXT).move_to(full_formula.get_center())
 
-        solve_formula = MathTex(r"d = \log_s{m}", font_size=FONT_SIZE_TEXT).move_to(full_formula.get_center())
+        solve_formula = MathTex(r"d = \log_s(m)", font_size=FONT_SIZE_TEXT).move_to(full_formula.get_center())
 
         self.play(Write(full_formula))       # Show the German version
         self.wait(1)
@@ -748,12 +754,12 @@ class HausdorffFractal2(ThreeDScene):
         self.wait(8)
 
         triangle_formula = solve_formula.copy()
-        triangle_formula.next_to(triangle_group, DOWN, aligned_edge=RIGHT, buff=0.8).shift(LEFT)
+        triangle_formula.next_to(triangle_group, DOWN, aligned_edge=RIGHT, buff=0.8).shift(LEFT).shift(DOWN * 0.5)
         self.play(TransformFromCopy(solve_formula, triangle_formula))
         self.wait(1)
 
         numeric_formula = MathTex(
-            r"d = \log_3{2}", font_size=FONT_SIZE_TEXT
+            r"d = \log_3(2)", font_size=FONT_SIZE_TEXT
         ).move_to(triangle_formula.get_center())
         self.play(Transform(triangle_formula, numeric_formula))
         self.wait(1)
@@ -808,13 +814,36 @@ class HausdorffCountingSmall(ThreeDScene):
         counter = Integer(0).to_corner(UR).set_color(WHITE)
         self.add(counter)
 
-        # --- Animate touching boxes and counter ---
-        for i, cell in enumerate(touching_cells):
+        min_batch = 1
+        max_batch = 10  # increase for more speed
+
+        
+        n = len(touching_cells)
+        speed = 1.67
+        i = 0
+
+        while i < n:
+            alpha = min(1.0, speed * i / n)
+
+            batch_size = int(min_batch + (max_batch - min_batch) * alpha**2)
+            batch_size = max(1, batch_size)
+
+            remaining = n - i
+            batch_size = min(batch_size, remaining)  # ← CRITICAL FIX
+
+            batch = touching_cells[i : i + batch_size]
+
             self.play(
-                cell.animate.set_fill(YELLOW, opacity=0.3),
-                counter.animate.set_value(i + 1),
-                run_time=0.02,
+                *[cell.animate.set_fill(YELLOW, opacity=0.3) for cell in batch],
+                counter.animate.set_value(i + batch_size),
+                run_time=1 / config.frame_rate,
+                rate_func=linear,
             )
+
+            i += batch_size
+
+        self.wait(1)
+
 
 
 
@@ -863,13 +892,35 @@ class HausdorffCounting(ThreeDScene):
         counter = Integer(0).to_corner(UR).set_color(WHITE)
         self.add(counter)
 
-        # --- Animate touching boxes and counter ---
-        for i, cell in enumerate(touching_cells):
+        
+        min_batch = 1
+        max_batch = 10  # increase for more speed
+        n = len(touching_cells)
+        speed = 1.67
+        i = 0
+
+        while i < n:
+            alpha = min(1.0, speed * i / n)
+
+            batch_size = int(min_batch + (max_batch - min_batch) * alpha**2)
+            batch_size = max(1, batch_size)
+
+            remaining = n - i
+            batch_size = min(batch_size, remaining)  # ← CRITICAL FIX
+
+            batch = touching_cells[i : i + batch_size]
+
             self.play(
-                cell.animate.set_fill(YELLOW, opacity=0.3),
-                counter.animate.set_value(i + 1),
-                run_time=0.02,
+                *[cell.animate.set_fill(YELLOW, opacity=0.3) for cell in batch],
+                counter.animate.set_value(i + batch_size),
+                run_time=1 / config.frame_rate,
+                rate_func=linear,
             )
+
+            i += batch_size
+
+        self.wait(1)
+
 
 
 
@@ -896,7 +947,7 @@ class HausdorffDimension(Scene):
             bullet_points=[
                 "Schritt für Schritt Berechnung der Hausdorff-Dimension"
             ],
-            heading_font_size=FONT_SIZE_HEADING,
+            heading_font_size=FONT_SIZE_HEADING - 3,
             bullet_font_size=FONT_SIZE_TEXT,
             heading_color=HEADING_COLOR,
             bullet_color=TEXT_COLOR,
@@ -1026,20 +1077,37 @@ class NaturFraktale(Scene):
             add_title_underline=True
         )
 
-        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN).shift(LEFT*1.1)
         self.play(Write(mobjects))
 
-        # --- Add images ---
-        image_files = ["broccoli.png"]
-        images = Group()
-        for i, img_file in enumerate(image_files):
-            img = ImageMobject(img_file).scale(0.5)  # adjust size
-            # position each image next to corresponding bullet point
-            if len(mobjects) > i+1:
-                img.next_to(mobjects[i+1], RIGHT, buff=0.5)  # +1 because heading is first
-            images.add(img)
-        self.play(FadeIn(images))
-        self.wait(2)
+        image_files = [
+            "broccoli.png",
+            "wurzelsystem.png",
+            "water.png",
+            "nerves.png"
+        ]
+        MAX_WIDTH = 4
+
+        current = ImageMobject(image_files[0]).scale(0.567)
+        current.shift(RIGHT * 5).shift(DOWN)
+
+        self.play(FadeIn(current))
+        self.wait(3)
+
+        for img_file in image_files[1:]:
+            next_img = ImageMobject(img_file).scale(0.67)
+            next_img.move_to(current).set_width(MAX_WIDTH)
+
+            self.play(
+                FadeOut(current),
+                FadeIn(next_img),
+            )
+            self.wait(3)
+
+            current = next_img
+
+
+
 
 
 class MathematischeFraktale(Scene):
@@ -1066,15 +1134,33 @@ class MathematischeFraktale(Scene):
         mobjects = foliage.generate_mobjects().move_to(ORIGIN)
         self.play(Write(mobjects))
 
-        # --- Add images ---
-        image_files = ["mandelbrot.png"]
-        images = Group()
-        for i, img_file in enumerate(image_files):
-            img = ImageMobject(img_file).scale(1.8)
-            img.shift(RIGHT*3).shift(DOWN)
-            images.add(img)
-        self.play(FadeIn(images))
-        self.wait(2)
+        
+        image_files = [
+            "mandelbrot.png",
+            "julia.png",
+            "koch.png",
+        ]
+
+        MAX_WIDTH = 4
+
+        current = ImageMobject(image_files[0]).scale(1.8)
+        current.shift(RIGHT * 5).shift(DOWN).shift(LEFT)
+
+        self.play(FadeIn(current))
+        self.wait(3)
+
+        for img_file in image_files[1:]:
+            next_img = ImageMobject(img_file).scale(1)
+            next_img.move_to(current).set_width(MAX_WIDTH)
+
+            self.play(
+                FadeOut(current),
+                FadeIn(next_img),
+            )
+            self.wait(3)
+
+            current = next_img
+
 
 
 class ArchitekturFraktale(Scene):
@@ -1119,7 +1205,7 @@ class ImaginaryNumbersFractal(Scene):
             heading="Warum brauchen Fraktale imaginäre Zahlen?",
             bullet_points=[],          # no bullets
             use_bullets=False,          # important
-            heading_font_size=(FONT_SIZE_HEADING - 1),
+            heading_font_size=(FONT_SIZE_SUBHEADING),
             heading_color=HEADING_COLOR,
         )
 
@@ -1130,8 +1216,8 @@ class ImaginaryNumbersFractal(Scene):
 
         # Step 1 + 2: Complex plane (real + imaginary axis)
         axes = Axes(
-            x_range=[-5, 5, 1],
-            y_range=[-2, 3.5, 1],
+            x_range=[-4, 4, 1],
+            y_range=[-2, 4, 1],
             x_length=8,
             y_length=6,
             axis_config={
@@ -1151,9 +1237,9 @@ class ImaginaryNumbersFractal(Scene):
         self.wait(1)
 
         # Step 3: Show a point in the complex plane (z = 2 + 3i)
-        z = 2 + 3j
+        z = -2 + 1j
         point = Dot(axes.coords_to_point(z.real, z.imag), color=YELLOW)
-        coords = MathTex("z = 2 + 3i").next_to(point, DOWN)
+        coords = MathTex("z = -2 + i").next_to(point, DOWN)
 
         # Projection lines to axes
         x_line = axes.get_vertical_line(
@@ -1275,7 +1361,7 @@ class EscapeKriteriumErklaerung(Scene):
         # Title
         title = Text(
             "Escape-Kriterium der Mandelbrot-Menge",
-            font_size=FONT_SIZE_HEADING,
+            font_size=FONT_SIZE_SUBHEADING,
             color=HEADING_COLOR
         ).to_edge(UP)
 
@@ -1353,8 +1439,8 @@ class EscapeKriterium(Scene):
         axes = Axes(
             x_range=[-3, 3, 1],
             y_range=[-3, 3, 1],
-            x_length=7,
-            y_length=7,
+            x_length=6,
+            y_length=6,
             axis_config={
                 "include_numbers": True,
                 "font_size": 24,
@@ -1425,7 +1511,7 @@ class EscapeKriterium(Scene):
             self.wait(0.5)
 
         explanation = Tex(
-            "Punkte die den Kreisverlassen sind entkommen und damit nicht Teil der Mandelbrot-Menge",
+            "Punkte die den Kreis verlassen sind entkommen und damit nicht Teil der Mandelbrot-Menge",
             font_size=FONT_SIZE_TEXT,
             color=TEXT_COLOR
         ).to_edge(DOWN)
@@ -1470,10 +1556,10 @@ class MandelbrotErklarung(Scene):
 
         # Mandelbrot-Bild
         mandelbrot_image = ImageMobject("mandelbrot.jpg")
-        mandelbrot_image.scale(1.5)
-        mandelbrot_image.next_to(escape_text, DOWN, buff=BUFF_LARGE)
+        mandelbrot_image.scale(1.25)
+        mandelbrot_image.next_to(escape_text, DOWN*0.5, buff=BUFF_LARGE)
 
-        self.play(FadeIn(mandelbrot_image, shift=UP))
+        self.play(FadeIn(mandelbrot_image, shift=UP*1.5))
 
 
 
@@ -1505,4 +1591,83 @@ class FraktalAnwendungen(Scene):
 
         mobjects = foliage.generate_mobjects().move_to(ORIGIN)
         self.play(Write(mobjects))
+
+
+class FraktalFazit(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        # Bullet points für die Leitfrage + Fazit
+        bullet_points = [
+            "Fraktale haben eine nicht-ganzzahlige Dimension (Hausdorff-Dimension)",
+            "Daher liegen sie zwischen Linie (1D) und Fläche (2D)",
+            "Fraktale können deshalb unendlich viel Umfang, aber nur endliche Fläche haben",
+        ]
+
+        # Erstelle die Folie mit ManimFoliage
+        foliage = ManimFoliage(
+            heading="Fazit & Leitfrage",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_TEXT,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_MEDIUM,
+            heading_to_list_buff=BUFF_LARGE,
+            add_title_underline=True,
+            use_bullets=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+
+        # Animation
+        self.play(Write(mobjects))
+        self.wait(5)
+
+class Quellen(Scene):
+    def construct(self):
+        self.camera.background_color = BACKGROUND_COLOR
+
+        bullet_points = [
+            "https://de.wikipedia.org/wiki/Hausdorff-Dimension",
+            "https://de.wikipedia.org/wiki/Fraktal",
+            "https://www.weltderphysik.de/thema/chaos-und-ordnung/fraktale/",
+            "https://www.zazow.com/mandelbrot/create.php",
+            "https://www.youtube.com/watch?v=gB9n2gHsHN4",
+            "https://staff.fim.uni-passau.de/~zumbraegel/fractals/fracmand.html",
+            "https://www.youtube.com/watch?v=I_rw-AJqpCM",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBPldg_ZpMwLYAN0yQoNdUIN6rvy-hlNfgsg&s",
+            "https://rspatial.org/raster/_images/frac1-1.png",
+            "https://upload.wikimedia.org/wikipedia/commons/5/5d/Mandelbrot_set_with_coloured_environment.png",
+        ]
+
+        bullet_points = [
+            url.replace("\\", r"\textbackslash{}")
+               .replace("&", r"\&")
+               .replace("%", r"\%")
+               .replace("$", r"\$")
+               .replace("#", r"\#")
+               .replace("_", r"\_")
+               .replace("{", r"\{")
+               .replace("}", r"\}")
+               .replace("~", r"\textasciitilde{}")
+               .replace("^", r"\textasciicircum{}")
+            for url in bullet_points
+        ]
+
+        foliage = ManimFoliage(
+            heading="Quellen",
+            bullet_points=bullet_points,
+            heading_font_size=FONT_SIZE_HEADING,
+            bullet_font_size=FONT_SIZE_SMALL,
+            heading_color=HEADING_COLOR,
+            bullet_color=TEXT_COLOR,
+            item_buff=BUFF_SMALL,
+            add_title_underline=True
+        )
+
+        mobjects = foliage.generate_mobjects().move_to(ORIGIN)
+        self.play(Write(mobjects))
+
+
 

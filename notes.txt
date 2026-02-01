@@ -79,6 +79,9 @@ https://www.zazow.com/mandelbrot/create.php
 https://www.youtube.com/watch?v=gB9n2gHsHN4
 https://staff.fim.uni-passau.de/~zumbraegel/fractals/fracmand.html
 https://www.youtube.com/watch?v=I_rw-AJqpCM
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBPldg_ZpMwLYAN0yQoNdUIN6rvy-hlNfgsg&s
+https://rspatial.org/raster/_images/frac1-1.png
+https://upload.wikimedia.org/wikipedia/commons/5/5d/Mandelbrot_set_with_coloured_environment.png
 
 
 3 Blue 1 Brown
@@ -91,12 +94,17 @@ Mandelbrots: Fractals bases on the idea, that everything is rough when you zoom 
 
 Bestimmung Hausdorff-Dimension bei nicht selbstähnlichen Körpern und selbstähnlichen Körpern
 
+WICHTIG: + + + + + + + + + ++ 
 
-
-https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBPldg_ZpMwLYAN0yQoNdUIN6rvy-hlNfgsg&s
-https://rspatial.org/raster/_images/frac1-1.png
-
-
-
-
-
+Not rendered:
+QUELLEN FEHLEN
+FRaktale Loesungen Rerendern 
+Fade out Küstenlinien Paradoxon (und bei Lösungen alle richtig Font size)  
+FONT SIZE überall 
+Sierpinski-Dreieck Line size 
+Klammern in Sierpinski-Dreieck richtig groß 
+Speed bei Haudorff-Dimension erhöhen
+Bilder bei Wo gibt es Fraktale die halt so durch gehen 
+Punkt bei Warum 
+Escape-Kriterium graph nach unten verschieben wzb skalierung ändern 
+Leitfrage und Fazit
