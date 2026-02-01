@@ -1,4 +1,4 @@
 # This file is used internally by FFMPEG.
-file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/MandelbrotMenge/2257293077_1189264802_223132457.mp4'
-file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/MandelbrotMenge/2135761390_3353028585_3095754223.mp4'
-file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/MandelbrotMenge/2135761390_206138768_4010676424.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/MandelbrotMenge/2257293077_3127699834_223132457.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/MandelbrotMenge/2135761390_1971500156_328043662.mp4'
+file 'file:/home/simon/Documents/Schule/GFS/mathe/media/videos/main/1080p60/partial_movie_files/MandelbrotMenge/2135761390_206138768_1931673698.mp4'
